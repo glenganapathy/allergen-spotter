@@ -136,6 +136,13 @@ The final test itself (`src/final_test.py`) also needs the test photos, saved un
 
 After it, `src/validation_vs_test.py` compares the scores on validation and on the final test.
 
+## Team Members
+
+Ganapathy Pemmadiyanda Madhu
+Saee Sandip Shendge
+Khadija Korasawala
+Atharva Sachin Rekhawar
+
 ## Credits
 
 Use of Claude, an AI assistant from Anthropic, was done throughout the project but the topic, the proposal and the decisions on direction are ours.
