@@ -138,10 +138,10 @@ After it, `src/validation_vs_test.py` compares the scores on validation and on t
 
 ## Team Members
 
-Ganapathy Pemmadiyanda Madhu
-Saee Sandip Shendge
-Khadija Korasawala
-Atharva Sachin Rekhawar
+Ganapathy Pemmadiyanda Madhu <br>
+Saee Sandip Shendge <br>
+Khadija Korasawala <br>
+Atharva Sachin Rekhawar <br>
 
 ## Credits
 
