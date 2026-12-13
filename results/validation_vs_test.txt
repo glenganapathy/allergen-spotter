@@ -1,0 +1,20 @@
+Validation (1974 recipes) against the final test (215 restaurant photos), h14
+Mean over the nine allergens.
+                                       mAP           AUC      
+  version                             val   test    val   test
+  guessing                          0.194  0.390  0.500  0.500
+  CLIP alone                        0.508  0.664  0.802  0.731
+  CLIP + classifier                 0.668  0.783  0.890  0.844
+  CLIP + classifier + dish names    0.686  0.803  0.898  0.858
+
+AUC per allergen
+           CLIP alone, val  CLIP alone, test  classifier, val  classifier, test  + dish names, val  + dish names, test
+milk                 0.715             0.661            0.860             0.872              0.867               0.870
+egg                  0.779             0.488            0.887             0.732              0.906               0.741
+fish                 0.823             0.797            0.901             0.862              0.915               0.909
+shellfish            0.887             0.924            0.929             0.967              0.941               0.979
+tree_nut             0.711             0.819            0.867             0.941              0.870               0.943
+peanut               0.837             0.864            0.918             0.915              0.921               0.913
+wheat                0.826             0.772            0.887             0.880              0.900               0.889
+soy                  0.836             0.516            0.886             0.619              0.890               0.610
+sesame               0.804             0.736            0.873             0.808              0.872               0.866

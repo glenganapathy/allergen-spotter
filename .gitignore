@@ -1,0 +1,18 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large or third-party data (re-downloadable; see README)
+*.zip
+data/raw/
+
+# CLIP numbers (made by src/embed.py and notebooks/). Only the three files the app needs are shared.
+features/*
+!features/h14_titles.npz
+!features/h14_prompts.npz
+!features/h14_food_check.npz
+
+# Test photos belong to the restaurants/customers: share labels.csv (with links), not the files
+data/test/images/

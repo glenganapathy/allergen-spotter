@@ -1,0 +1,12 @@
+# On Linux, install the smaller CPU build of PyTorch first:
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+torchvision==0.29.2
+open_clip_torch==4.3.0
+# 1.6.1, not the latest: Windows Smart App Control blocks scikit-learn 1.10's compiled
+# extension (_cyutility) on our machine; 1.6.1 loads fine.
+scikit-learn==1.6.1
+pandas==3.1.2
+numpy==2.5.4
+pillow==13.0.0
+requests==2.34.2

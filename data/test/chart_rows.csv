@@ -1,0 +1,244 @@
+﻿restaurant,chart_item,milk,egg,fish,shellfish,tree_nut,peanut,wheat,soy,sesame
+Red Lobster,Walt's Favorite Shrimp,1,1,0,1,0,0,1,0,0
+Red Lobster,Garlic Shrimp Scampi,1,0,0,1,0,0,0,1,0
+Red Lobster,Shrimp Linguini Alfredo,1,0,0,1,0,0,1,1,0
+Red Lobster,Fish and Chips with Chesapeake Fries and Cole Slaw,0,1,1,0,0,0,1,0,0
+Red Lobster,Snow Crab with crispy potatoes,0,0,0,1,0,0,0,0,0
+Red Lobster,Roasted Garlic (crab flavor),1,0,0,0,0,0,0,1,0
+Red Lobster,Live Maine Lobster (Steamed),1,0,0,1,0,0,0,0,0
+Red Lobster,Maine Lobster Tail,1,0,0,1,0,0,0,1,0
+Red Lobster,Atlantic Salmon,1,0,1,0,0,0,0,0,0
+Red Lobster,Salmon New Orleans,1,0,1,1,0,0,0,1,0
+Red Lobster,Shrimp Cocktail,0,0,0,1,0,0,0,0,0
+Red Lobster,Bacon-Wrapped Sea Scallops,1,0,0,1,0,0,0,1,0
+Red Lobster,Popcorn Shrimp,1,1,0,1,0,0,1,1,0
+Red Lobster,New England Clam Chowder,1,0,1,1,0,0,1,1,0
+Red Lobster,Lobster Bisque,1,0,1,1,0,0,1,0,0
+Red Lobster,Parrot Isle Coconut Shrimp,1,0,0,1,0,0,1,1,0
+Red Lobster,Admiral's Feast,1,1,1,1,0,0,1,0,0
+Red Lobster,Broccoli,1,0,0,0,0,0,0,1,0
+Red Lobster,Chesapeake Fries,0,0,0,0,0,0,0,0,0
+Red Lobster,Coleslaw,0,1,0,0,0,0,0,0,0
+Red Lobster,Orzo Rice,0,0,0,0,0,0,1,0,0
+Red Lobster,Baked Potato,0,0,0,0,0,0,0,0,0
+Red Lobster,Whipped Butter,1,0,0,0,0,0,0,0,0
+Red Lobster,Sour Cream,1,0,0,0,0,0,0,0,0
+Red Lobster,Melted Butter,1,0,0,0,0,0,0,0,0
+Red Lobster,Cheddar Bay Biscuits,1,0,0,0,0,0,1,1,0
+Red Lobster,Cocktail Sauce,0,0,0,0,0,0,0,0,0
+Red Lobster,Ketchup,0,0,0,0,0,0,0,0,0
+Red Lobster,Tartar Sauce,0,1,0,0,0,0,0,0,0
+Red Lobster,Piña Colada Sauce,1,0,0,0,0,0,0,0,0
+Captain D's,Batter Dipped Fish,0,0,1,0,0,0,1,0,0
+Captain D's,Southern Style White Fish,0,0,1,0,0,0,1,0,0
+Captain D's,Butterfly Shrimp,1,0,0,1,0,0,1,1,0
+Captain D's,Popcorn Shrimp,0,0,0,1,0,0,1,0,0
+Captain D's,Grilled White Fish & Shrimp,0,1,1,1,0,0,1,1,0
+Captain D's,Wild Alaskan Salmon,0,1,1,0,0,0,1,1,0
+Captain D's,Giant Fish Sandwich,0,1,1,0,0,0,1,0,0
+Captain D's,Cocktail Sauce,0,0,1,0,0,0,0,0,0
+Captain D's,Tartar Sauce,0,1,0,0,0,0,0,0,0
+Captain D's,D's Dippin' Sauce,0,1,0,0,0,0,0,0,0
+Captain D's,Hushpuppies,1,1,0,0,0,0,1,1,0
+Captain D's,Breadstick,0,0,0,0,0,0,1,0,0
+Captain D's,Coleslaw,0,1,0,0,0,0,0,0,0
+Captain D's,Green Beans,0,0,0,0,0,0,0,1,0
+Captain D's,French Fries,0,0,0,0,0,0,0,0,0
+Captain D's,Broccoli,0,0,0,0,0,0,0,0,0
+Long John Silver's,Battered Wild-Caught Pacific Cod,1,0,1,0,0,0,1,0,0
+Long John Silver's,Battered Wild-Caught Alaskan Pollock,1,0,1,0,0,0,1,0,0
+Long John Silver's,Battered Shrimp,1,0,0,1,0,0,1,0,0
+Long John Silver's,Oven-Grilled Alaskan Salmon,0,0,1,0,0,0,0,1,0
+Long John Silver's,Oven-Grilled Shrimp,0,0,0,1,0,0,0,1,0
+Long John Silver's,Crumblies,1,0,0,0,0,0,1,0,0
+Long John Silver's,Hushpuppy,0,0,0,0,0,0,1,1,0
+Long John Silver's,Cole Slaw,0,1,0,0,0,0,0,1,0
+Long John Silver's,Corn Kernels with Butter Oil,0,0,0,0,0,0,0,1,0
+Long John Silver's,Rice,1,0,0,0,0,0,0,1,0
+Long John Silver's,Green Beans,0,0,0,0,0,0,0,0,0
+Long John Silver's,Cocktail Sauce,0,0,0,0,0,0,0,0,0
+Long John Silver's,Tartar Sauce,0,1,0,0,0,0,0,1,0
+A&W,Hamburger,0,0,0,0,0,0,1,1,1
+A&W,Double Cheeseburger,1,0,0,0,0,0,1,1,1
+A&W,Original Bacon Cheeseburger - Double,1,1,0,0,0,0,1,1,1
+A&W,Papa Burger,1,1,0,0,0,0,1,1,1
+A&W,Hot Dog,0,0,0,0,0,0,1,1,1
+A&W,Coney Dog,0,0,0,0,0,0,1,1,1
+A&W,Coney Cheese Dog,1,0,0,0,0,0,1,1,1
+A&W,Corn Dog Nuggets,1,1,0,0,0,0,1,1,0
+A&W,Cheese Curds,1,1,0,0,0,0,1,1,0
+A&W,Chili Cheese Fries,1,0,0,0,0,0,0,1,0
+A&W,Root Beer Float,1,0,0,0,0,0,0,0,0
+A&W,Strawberry Shake,1,0,0,0,0,0,0,0,0
+A&W,Vanilla Cone,1,0,0,0,0,0,1,1,0
+A&W,Polar Swirl Cookie Dough,1,0,0,0,0,0,1,1,0
+A&W,Polar Swirl M&M,1,0,0,0,0,0,0,1,0
+A&W,Polar Swirl Oreo,1,0,0,0,0,0,1,1,0
+A&W,Polar Swirl Reese's Peanut Butter Cup,1,0,0,0,0,1,0,1,0
+Olive Garden,Tour of Italy,1,0,0,0,0,0,1,1,0
+Olive Garden,Eggplant Parmigiana,1,0,0,0,0,0,1,1,0
+Olive Garden,Fettuccine Alfredo,1,0,0,0,0,0,1,0,0
+Olive Garden,Herb-Grilled Salmon,1,0,1,0,0,0,0,0,0
+Olive Garden,Mashed Potatoes,1,0,0,0,0,0,0,0,0
+Olive Garden,Parmesan Garlic Broccoli,1,0,0,0,0,0,0,0,0
+Olive Garden,Zuppa Toscana,1,0,0,0,0,0,0,0,0
+Olive Garden,Minestrone,0,0,0,0,0,0,1,1,0
+Olive Garden,Spaghetti with Marinara Sauce & Meatballs,1,1,0,0,0,0,1,1,0
+Olive Garden,Tiramisu,1,1,0,0,0,0,1,1,0
+Olive Garden,Lasagna Classico,1,0,0,0,0,0,1,1,0
+Olive Garden,Chicken & Gnocchi Soup,1,1,0,0,0,0,1,0,0
+Olive Garden,Sicilian Cheesecake with Strawberry Topping,1,1,0,0,0,0,1,1,0
+Yard House,Chicken Lettuce Wraps,0,0,0,0,0,1,1,1,1
+Yard House,Onion Ring Tower,1,1,0,0,0,0,1,1,0
+Yard House,Buffalo Wings - Crispy Traditional,1,1,0,0,0,0,1,0,0
+Yard House,Classic Cheese Burger,1,1,0,0,0,0,1,1,1
+Yard House,Fries,0,0,0,0,0,0,0,0,0
+Five Guys,Hamburger Bun,1,1,0,0,0,0,1,1,1
+Five Guys,Cheese,1,0,0,0,0,0,0,1,0
+Five Guys,Hamburger Patty,0,0,0,0,0,0,0,0,0
+Five Guys,Bacon,0,0,0,0,0,0,0,0,0
+Five Guys,Bulk Peanuts,0,0,0,0,0,1,0,0,0
+True Food Kitchen,Edamame Dumplings,0,0,0,0,0,0,1,1,1
+True Food Kitchen,Charred Cauliflower,0,0,0,0,1,0,0,0,1
+True Food Kitchen,Mediterranean Hummus,0,0,0,0,1,0,1,0,1
+True Food Kitchen,Chopped Salad,1,0,0,0,1,0,1,0,0
+True Food Kitchen,Chinese Chicken Salad,0,0,0,0,1,0,0,1,1
+True Food Kitchen,Organic Tuscan Kale Salad,1,1,0,0,0,0,1,0,0
+True Food Kitchen,Spinach & Mushroom Pizza,0,0,0,0,1,0,1,0,0
+True Food Kitchen,Pepperoni Pizza,1,1,0,0,0,0,1,0,0
+True Food Kitchen,Margherita Pizza,1,1,0,0,0,0,1,0,0
+True Food Kitchen,Teriyaki Quinoa Bowl,0,0,0,0,0,0,0,1,1
+True Food Kitchen,Korean Noodle Bowl,0,0,0,0,0,0,0,1,1
+True Food Kitchen,Spicy Panang Curry,0,0,1,1,0,0,0,0,0
+True Food Kitchen,Ancient Grain Bowl,0,0,0,0,1,0,1,1,1
+True Food Kitchen,Grass-Fed Burger,1,0,0,0,0,0,1,0,1
+True Food Kitchen,Air-Fried French Fries,0,0,0,0,0,0,0,0,0
+True Food Kitchen,Peri Peri Ketchup,0,0,0,0,0,0,0,0,0
+True Food Kitchen,Sweet Potato Chips,0,0,0,0,0,0,0,0,0
+True Food Kitchen,Grilled Salmon,0,1,1,0,0,0,0,0,0
+True Food Kitchen,Steak Frites,1,0,0,0,0,0,0,0,0
+True Food Kitchen,Chicken Parmesan,1,1,0,0,0,0,1,0,0
+True Food Kitchen,Asian Shrimp,0,0,0,1,0,0,0,1,0
+True Food Kitchen,Spaghetti Squash Casserole,1,1,0,0,0,0,0,0,0
+True Food Kitchen,Flourless Chocolate Cake,1,1,0,0,1,0,0,0,0
+True Food Kitchen,Avocado Toast,1,1,0,0,0,0,1,0,1
+True Food Kitchen,Blueberry Pancakes,1,1,0,0,0,0,0,0,0
+True Food Kitchen,Rancher's Hash,1,1,0,0,0,0,1,0,0
+Baskin-Robbins,Old Fashioned Butter Pecan,1,0,0,0,1,0,0,0,0
+Baskin-Robbins,Jamoca Almond Fudge,1,0,0,0,1,0,0,0,0
+Baskin-Robbins,Rocky Road,1,0,0,0,1,0,0,0,0
+Baskin-Robbins,Pralines 'n Cream,1,0,0,0,1,0,0,1,0
+Baskin-Robbins,Peanut Butter 'n Chocolate,1,0,0,0,0,1,0,0,0
+Baskin-Robbins,Mint Chocolate Chip,1,0,0,0,0,0,0,1,0
+Baskin-Robbins,Cake Cone,0,0,0,0,0,0,1,0,0
+Cinnabon,Caramel PecanBon,1,1,0,0,1,0,1,1,0
+Noodle Box,Chinese Combination,0,1,1,1,0,0,1,1,1
+Noodle Box,Korean Sesame Garlic Beef,0,1,1,1,0,0,1,1,1
+Noodle Box,Thai Sticky Pork Belly,0,1,1,1,0,0,1,1,1
+Noodle Box,Chinese Honey Soy,0,1,1,1,1,0,1,1,1
+Noodle Box,Indonesian Satay,1,1,0,0,0,1,1,1,1
+Noodle Box,Pad Thai,0,1,1,1,0,1,1,1,0
+Noodle Box,Chinese Hot & Spicy,0,1,0,0,0,0,1,1,0
+Noodle Box,Japanese Teriyaki,0,1,0,0,0,0,1,1,0
+Noodle Box,Malaysian Kway Teow,0,1,1,1,0,0,1,1,1
+Noodle Box,Chinese Black Bean,0,1,0,0,0,0,1,1,0
+Noodle Box,Cantonese Garlic Prawns,0,1,1,1,0,0,1,1,1
+Noodle Box,Chinese Special Fried Rice,0,1,1,1,0,0,1,1,1
+Noodle Box,Nasi Goreng,0,1,1,1,0,0,1,1,1
+Noodle Box,Chinese Honey Sesame,1,1,0,0,0,0,1,1,1
+Noodle Box,Firecracker Chicken,1,1,0,0,0,0,1,1,0
+Noodle Box,Veggie Spring Rolls,0,0,0,0,0,0,1,0,1
+Noodle Box,Chicken Dim Sims,0,1,1,1,0,0,1,1,1
+Noodle Box,Plant-Based BBQ Buns,0,0,0,0,0,0,1,1,0
+Noodle Box,Crunchy Pork Wontons,0,1,1,1,0,0,1,1,1
+Noodle Box,Salt & Pepper Squid,0,0,1,1,0,0,1,1,1
+Noodle Box,Sesame Prawn Toasts,0,0,1,1,0,0,1,1,1
+Noodle Box,Prawn Crackers,0,0,1,1,0,0,0,0,0
+Wok in a Box,Pad Thai,0,1,1,1,0,1,1,1,0
+Wok in a Box,Satay Stir-Fry,1,1,0,0,0,1,1,1,1
+Wok in a Box,Chicken Laksa,1,1,1,1,0,1,1,1,1
+Wok in a Box,Seafood Laksa,1,1,1,1,0,1,1,1,1
+Wok in a Box,Mongolian,0,1,0,0,0,0,1,1,1
+Wok in a Box,Beef & Broccoli,0,1,1,1,0,0,1,1,1
+Wok in a Box,Mee Goreng,0,1,1,1,0,0,1,1,1
+Wok in a Box,Combination Noodle Soup,0,1,1,1,0,0,1,1,1
+Wok in a Box,Special Fried Rice,0,1,1,1,0,0,1,1,1
+Wok in a Box,Crispy Asian Chicken,1,1,0,0,0,0,1,1,0
+Wok in a Box,Chicken Tenders,0,0,0,0,0,0,1,0,0
+Wok in a Box,Chips,0,0,0,0,0,0,0,0,0
+Wok in a Box,Chicken Gyoza,0,1,0,1,0,0,1,1,1
+Wok in a Box,Steamed Rice,0,0,0,0,0,0,0,0,0
+Wok in a Box,Vanilla Custard Dumplings,1,0,0,0,0,0,1,0,0
+Wok in a Box,Sweet Apple Spring Rolls,0,0,0,0,0,0,1,0,0
+Freddy's,Chili Cheese Fries,1,0,0,0,0,0,0,1,0
+Freddy's,Peanut Butter Bananza (Sundae / Shake / Concrete),1,1,0,0,0,1,0,1,0
+Freddy's,Signature Turtle (Sundae / Shake / Concrete),1,1,0,0,1,0,0,1,0
+Freddy's,Cold Brew Caramel Crunch (Sundae / Concrete),1,1,0,0,1,0,0,1,0
+Freddy's,OREO Double Trouble (Shake / Sundae / Concrete),1,1,0,0,0,0,1,1,0
+Freddy's,Chocolate Brownie Delight (Sundae / Shake / Concrete),1,1,0,0,0,0,1,1,0
+Freddy's,Chocolate Chip Custard Cookie,1,1,0,0,0,0,1,1,0
+Freddy's,Bacon & Cheese Steakburger,1,0,0,0,0,0,1,1,1
+Freddy's,California Style Steakburger,1,1,0,0,0,0,1,1,1
+Freddy's,Steakburger w/ Cheese,1,0,0,0,0,0,1,1,1
+Freddy's,Freddy's Fries,0,0,0,0,0,0,0,0,0
+Freddy's,Veggie Burger w/ Cheese,1,1,0,0,0,0,1,1,1
+Freddy's,Steakburger Bowl (Excludes Dressing),1,0,0,0,0,0,0,0,0
+Freddy's,Veggie Burger Bowl (Excludes Dressing),1,0,0,0,0,0,1,1,0
+Freddy's,Freddy's Buttermilk Ranch Dressing,1,1,0,0,0,0,0,0,0
+Freddy's,Frozen Custard (Vanilla / Chocolate),1,1,0,0,0,0,0,0,0
+Freddy's,Heath Toffee,1,0,0,0,1,0,0,1,0
+Freddy's,M&M Candies,1,0,0,0,0,0,0,1,0
+Freddy's,Whipped Cream,1,0,0,0,0,0,0,0,0
+Freddy's,Cherry Topping,0,0,0,0,0,0,0,0,0
+Freddy's,Reese's Peanut Butter Cup,1,0,0,0,0,1,0,1,0
+Freddy's,OREO,0,0,0,0,0,0,1,1,0
+Freddy's,Butterfinger,1,0,0,0,0,1,0,1,0
+Freddy's,(USA) Brownies,0,1,0,0,0,0,1,0,0
+Freddy's,Strawberry,0,0,0,0,0,0,0,0,0
+Freddy's,Pecans,0,0,0,0,1,0,0,0,0
+Freddy's,Caramel Sauce,1,0,0,0,0,0,0,0,0
+Freddy's,Cheesecake,1,1,0,0,0,0,1,1,0
+Freddy's,Cookie Dough,1,1,0,0,0,0,1,1,0
+Freddy's,Chocolate Chips,1,0,0,0,0,0,0,1,0
+Freddy's,MUG Root Beer,0,0,0,0,0,0,0,0,0
+Chick-fil-A,"Bacon, Egg & Cheese Biscuit",1,1,0,0,0,0,1,1,0
+Chick-fil-A,Berry Parfait w/ Granola,1,0,0,0,1,0,0,0,0
+Chick-fil-A,Buttery Biscuit,1,0,0,0,0,0,1,1,0
+Chick-fil-A,Chick-fil-A Chick-n-Minis,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Chick-fil-A Chicken Biscuit,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Chick-fil-A Chicken Sandwich,1,1,0,0,0,0,1,1,1
+Chick-fil-A,Chick-fil-A Cool Wrap,1,1,0,0,0,0,1,1,1
+Chick-fil-A,Avocado Lime Ranch Dressing,1,1,0,0,0,0,0,0,0
+Chick-fil-A,Chick-fil-A Deluxe Sandwich,1,1,0,0,0,0,1,1,1
+Chick-fil-A,Chick-fil-A Grilled Chicken Club Sandwich,1,1,0,0,0,0,1,0,0
+Chick-fil-A,Chick-fil-A Icedream Cone,1,0,0,0,0,0,1,1,0
+Chick-fil-A,Chick-fil-A Nuggets,1,1,0,0,0,0,1,0,0
+Chick-fil-A,Barbeque Sauce,0,0,0,0,0,0,0,0,0
+Chick-fil-A,Chick-fil-A Waffle Potato Fries,0,0,0,0,0,0,0,0,0
+Chick-fil-A,Chick-fil-A Chick-n-Strips,1,1,0,0,0,0,1,0,0
+Chick-fil-A,Chick-fil-A Sauce,0,1,0,0,0,0,0,0,0
+Chick-fil-A,Chicken Noodle Soup,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Chicken Tortilla Soup,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Chocolate Chunk Cookie,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Chocolate Fudge Brownie,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Cobb Salad w/ Nuggets,1,1,0,0,0,0,1,0,0
+Chick-fil-A,Cookies & Cream Milkshake,1,0,0,0,0,0,1,1,0
+Chick-fil-A,Egg White Grill,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Frosted Lemonade,1,0,0,0,0,0,0,0,0
+Chick-fil-A,Fruit Cup,0,0,0,0,0,0,0,0,0
+Chick-fil-A,Grilled Chicken Sandwich,0,1,0,0,0,0,1,0,0
+Chick-fil-A,Grilled Nuggets,0,0,0,0,0,0,0,0,0
+Chick-fil-A,Hash Brown Scramble Bowl w/ Nuggets,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Hash Brown Scramble Burrito w/ Nuggets,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Hash Browns,0,0,0,0,0,0,0,0,0
+Chick-fil-A,Kale Crunch Side,0,0,0,0,1,0,0,0,0
+Chick-fil-A,Mac & Cheese,1,1,0,0,0,0,1,1,0
+Chick-fil-A,Market Salad w/ Grilled Filet (Cold),1,0,0,0,1,0,0,0,0
+Chick-fil-A,"Sausage, Egg & Cheese Muffin",1,1,0,0,0,0,1,1,0
+Chick-fil-A,Side Salad,1,1,0,0,0,0,1,0,0
+Chick-fil-A,Spicy Chicken Sandwich,1,1,0,0,0,0,1,1,1
+Chick-fil-A,Spicy Southwest Salad w/ Spicy Grilled Filet (Cold),1,1,0,0,0,0,0,1,0
+Chick-fil-A,Creamy Salsa Dressing,0,1,0,0,0,0,0,0,0
+Chick-fil-A,Strawberry Milkshake,1,0,0,0,0,0,0,0,0
+Chick-fil-A,"Chicken, Egg & Cheese Biscuit",1,1,0,0,0,0,1,1,0
+Chick-fil-A,Chocolate Milkshake,1,0,0,0,0,0,0,0,0

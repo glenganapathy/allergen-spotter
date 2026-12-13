@@ -1,0 +1,32 @@
+Recipes with a photo file: 14261 (epicurious 13471, themealdb 790)
+Removed:
+  - unreadable image: 0
+  - image smaller than 100px: 0
+  - blank frame / plain background (pixel std < 15): 69
+  - photo shared by 2+ different recipes (cookbook covers etc.): 654
+  - near-identical to another recipe's photo (CLIP >= 0.96; menu spreads): 184
+  - duplicate recipe title (kept first): 196
+Kept: 13158
+
+Image size (px): width median 274 [min 274, max 800], height median 169 [min 169, max 800]
+
+Split sizes: train 11184, val 1974
+split       train   val    All
+source                        
+epicurious  10554  1859  12413
+themealdb     630   115    745
+All         11184  1974  13158
+
+Positives per allergen:
+  allergen    train  train%   val   val%
+  milk         6164   55.1%  1083  54.9%
+  egg          3234   28.9%   560  28.4%
+  fish         1171   10.5%   226  11.4%
+  shellfish     751    6.7%   130   6.6%
+  tree_nut     1591   14.2%   284  14.4%
+  peanut        248    2.2%    44   2.2%
+  wheat        5104   45.6%   882  44.7%
+  soy           779    7.0%   136   6.9%
+  sesame        593    5.3%   104   5.3%
+
+TheMealDB positives (both splits): milk 347, egg 256, fish 90, shellfish 73, tree_nut 53, peanut 19, wheat 379, soy 63, sesame 37

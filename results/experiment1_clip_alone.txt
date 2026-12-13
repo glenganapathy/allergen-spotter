@@ -1,0 +1,82 @@
+Zero-shot b32: mAP per prompt variant (chosen on train)
+  variant               train    val
+  name/raw              0.281  0.280
+  name/vs_without       0.257  0.260
+  name/vs_food          0.315  0.322
+  name_ens/raw          0.306  0.306
+  name_ens/vs_food      0.337  0.341
+  foods_avg/raw         0.318  0.316
+  foods_avg/vs_food     0.380  0.377
+  foods_max/raw         0.372  0.362
+  foods_max/vs_food     0.400  0.385  <- chosen
+Zero-shot l14: mAP per prompt variant (chosen on train)
+  variant               train    val
+  name/raw              0.318  0.313
+  name/vs_without       0.315  0.317
+  name/vs_food          0.363  0.370
+  name_ens/raw          0.340  0.335
+  name_ens/vs_food      0.380  0.387
+  foods_avg/raw         0.331  0.331
+  foods_avg/vs_food     0.405  0.407
+  foods_max/raw         0.424  0.426
+  foods_max/vs_food     0.449  0.447  <- chosen
+Zero-shot h14: mAP per prompt variant (chosen on train)
+  variant               train    val
+  name/raw              0.383  0.376
+  name/vs_without       0.331  0.339
+  name/vs_food          0.357  0.353
+  name_ens/raw          0.409  0.405
+  name_ens/vs_food      0.376  0.369
+  foods_avg/raw         0.433  0.423
+  foods_avg/vs_food     0.415  0.393
+  foods_max/raw         0.514  0.508  <- chosen
+  foods_max/vs_food     0.459  0.447
+
+Validation summary (1974 photos; 95% bootstrap interval for mAP)
+  model               mAP      95% interval  macro F1   P@90R
+  prevalence        0.194    [0.188, 0.200]     0.291   0.194
+  zero-shot b32     0.385    [0.370, 0.409]     0.407   0.232
+  zero-shot l14     0.447    [0.430, 0.470]     0.464   0.245
+  zero-shot h14     0.508    [0.488, 0.536]     0.503   0.255
+
+AP per allergen (val)
+           positives  prevalence  zero-shot b32  zero-shot l14  zero-shot h14
+allergen                                                                     
+milk            1083       0.549          0.717          0.731          0.755
+egg              560       0.284          0.547          0.602          0.602
+fish             226       0.114          0.324          0.441          0.570
+shellfish        130       0.066          0.360          0.539          0.578
+tree_nut         284       0.144          0.299          0.418          0.380
+peanut            44       0.022          0.091          0.092          0.206
+wheat            882       0.447          0.745          0.771          0.790
+soy              136       0.069          0.170          0.209          0.369
+sesame           104       0.053          0.209          0.218          0.323
+mean             383       0.194          0.385          0.447          0.508
+
+F1 per allergen (val)
+           positives  prevalence  zero-shot b32  zero-shot l14  zero-shot h14
+allergen                                                                     
+milk            1083       0.709          0.709          0.722          0.721
+egg              560       0.442          0.542          0.576          0.598
+fish             226       0.205          0.390          0.489          0.536
+shellfish        130       0.124          0.373          0.552          0.517
+tree_nut         284       0.252          0.351          0.416          0.389
+peanut            44       0.044          0.132          0.145          0.281
+wheat            882       0.618          0.677          0.701          0.743
+soy              136       0.129          0.229          0.262          0.408
+sesame           104       0.100          0.261          0.309          0.333
+mean             383       0.291          0.407          0.464          0.503
+
+P@90R per allergen (val)
+           positives  prevalence  zero-shot b32  zero-shot l14  zero-shot h14
+allergen                                                                     
+milk            1083       0.549          0.590          0.603          0.598
+egg              560       0.284          0.349          0.383          0.378
+fish             226       0.114          0.138          0.140          0.169
+shellfish        130       0.066          0.116          0.127          0.138
+tree_nut         284       0.144          0.180          0.193          0.166
+peanut            44       0.022          0.036          0.050          0.048
+wheat            882       0.447          0.521          0.528          0.588
+soy              136       0.069          0.092          0.101          0.122
+sesame           104       0.053          0.066          0.074          0.088
+mean             383       0.194          0.232          0.245          0.255
