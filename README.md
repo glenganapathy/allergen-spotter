@@ -6,7 +6,7 @@
 
 Many people with a food allergy have to guess what is in a restaurant dish. Allergen Spotter looks at one photo and checks it for milk, egg, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame. It then suggests what to ask the kitchen.
 
-## Results
+##  Results
 
 Our question was whether CLIP, a ready-made model that links photos and text, gets better at this when we train a small classifier on top of it. It does. We tested three versions once, on 215 restaurant photos that none of them had seen:
 
