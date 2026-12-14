@@ -10,6 +10,7 @@
 /* Enamel tableware: white, a cobalt rim, and tomato red for warnings */
 :root{color-scheme:light;--paper:#fff;--tint:#eff3fc;--line:#d5def2;--ink:#111b3f;--mute:#55608a;--blue:#2146c7;--soft:#dbe5fd;--red:#d4351c;--redsoft:#fdeae5;
 --night:#0e1737;--panel:#18234d;--nline:#33427c;--nmute:#aab7e2;--sky:#8fb0ff;--coral:#ff8468}
+/* Base: reset, typography and shared layout helpers (.in = centered page column, .g = vertical stack) */
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -20,31 +21,40 @@ section{padding:clamp(34px,4.5vw,64px) max(5vw,16px)}
 .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.6vw,34px)}
 .g{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
 .mute{color:var(--mute)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Form controls inherit the page font; focus rings use the warning red so they are easy to see */
 button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;font-weight:600}
 button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:3px}
+/* .ic = allergen icon; .go = primary pill button; .soft = outlined secondary button */
 .ic{width:24px;height:24px;flex:none;fill:currentColor}
 .go{display:inline-grid;place-items:center;min-height:50px;background:var(--blue);color:#fff;padding:10px 24px;border-radius:25px;font-size:18px;font-weight:600;cursor:pointer;transition:background .15s}.go:hover{background:#17349b}
 .soft{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--blue);color:var(--blue);font-size:15px;font-weight:600;cursor:pointer}.soft:hover{background:var(--soft)}
 
 /* the app */
+/* Header bar with brand and section links */
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:14px max(5vw,16px)}
 .top>div{flex:1;max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}
 .brand{display:flex;align-items:center;gap:10px;font:800 21px Gabarito,Figtree,sans-serif}.brand svg{width:30px;height:30px}
 nav{display:flex;gap:24px;font-weight:600;font-size:16px}nav a{color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:2px solid #0000}nav a:hover{border-color:var(--blue)}
+/* Two-column app layout: photo on the left, allergen board and result on the right */
 #check{background:var(--tint);padding-top:clamp(26px,3vw,40px)}
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,3.5vw,52px);align-items:start}
+/* The photo area: an empty "plate" (.ask) until a photo loads, then a framed photo (.shot). .over = drag hover */
 .plate{position:relative;display:grid;place-items:center;aspect-ratio:4/3}
 .plate .ask{display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;height:100%;aspect-ratio:1;border-radius:50%;background:var(--paper);border:5px solid var(--blue);box-shadow:inset 0 0 0 26px #fff,inset 0 0 0 28px var(--line);transition:transform .2s,background .2s}
 .plate.over .ask{transform:scale(1.03);background:var(--soft)}
 .plate .shot{display:none;position:relative;width:100%;height:100%;border-radius:30px;border:5px solid var(--blue);background:#fff;padding:9px;overflow:hidden}
 .plate.full .shot{display:block}.plate.full .ask{display:none}
 .shot img{width:100%;height:100%;object-fit:cover;border-radius:17px}
+/* Scanning bar animated over the photo while the model is working */
 .busy .shot::after{content:"";position:absolute;inset:9px 9px auto;height:32%;border-radius:17px;background:linear-gradient(#2146c700,#2146c799);border-bottom:3px solid #fff;animation:scan 1.5s ease-in-out infinite}
 @keyframes scan{from{transform:translateY(-105%)}to{transform:translateY(300%)}}
+/* Under the photo: closest recipe names, plus a "New photo" button */
 .under{display:flex;justify-content:space-between;align-items:center;gap:12px 20px}.under>div{flex:1}.under label{flex:none;display:grid;place-items:center}
+/* Example photos the user can try */
 .tries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tries button{display:grid;align-content:start;gap:8px;text-align:left;font-size:14px;line-height:1.25}
 .tries img{aspect-ratio:16/10;width:100%;object-fit:cover;border-radius:14px;border:3px solid #fff;outline:2px solid #b9c7ea;transition:outline-color .15s}.tries button:hover img{outline-color:var(--blue)}.tries button[aria-pressed=true] img{outline:3px solid var(--blue)}
+/* The nine allergen toggles. aria-pressed = "I avoid this"; .hit = spotted in the photo (red, pops in one by one via --i) */
 .board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 .board button{display:grid;justify-items:center;align-content:start;gap:7px;font-size:14px;line-height:1.1;padding:4px 0}
 .tok{position:relative;display:grid;place-items:center;width:min(52px,100%);aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #b9c7ea;color:var(--ink);transition:background .25s,border-color .25s,color .25s}
@@ -52,6 +62,7 @@ nav{display:flex;gap:24px;font-weight:600;font-size:16px}nav a{color:var(--ink);
 [aria-pressed=true]>.tok{border-color:var(--blue);background:var(--soft);color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
 .hit{color:var(--red)}.hit>.tok,.board .hit:hover>.tok{background:var(--red);border-color:var(--red);color:#fff;animation:pop .4s calc(var(--i)*70ms) backwards}.hit[aria-pressed=true]>.tok{border-color:#fff;box-shadow:0 0 0 3px var(--blue)}
 @keyframes pop{from{transform:scale(.6);background:#fff;color:var(--ink)}60%{transform:scale(1.12)}}
+/* Result card: headline, one row per allergen, and a question to ask the kitchen */
 .card{background:var(--paper);border-radius:24px;padding:clamp(18px,2.2vw,28px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .card h2 em{font-style:normal;color:var(--red)}
 .rows{list-style:none;margin:0;padding:0}.rows li{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:2px 16px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}.rows strong{font-size:18px}.rows .hit strong{color:var(--red)}.rows span{color:var(--mute)}
@@ -61,17 +72,22 @@ nav{display:flex;gap:24px;font-weight:600;font-size:16px}nav a{color:var(--ink);
 /* how it decided */
 .numbers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:14px clamp(20px,3vw,44px);align-items:center}
 canvas{display:block;width:100%;height:84px;border-radius:12px;image-rendering:pixelated;background:var(--tint)}
+/* Three side-by-side lanes, one per model version; subgrid keeps their rows aligned */
 .lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 222px auto;gap:0 20px}
 .lane{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:16px;background:var(--tint);border-radius:24px;padding:22px}
 .lane h3{display:flex;gap:10px;align-items:center}.num{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 16px Figtree,sans-serif}
 .lane .how{font-size:16px;color:var(--mute);margin-top:8px}.saw{font-size:16px}
+/* Lane 1: how well each food word fits the photo */
 .words{display:grid;align-content:space-between}.words div{position:relative;border-radius:8px;overflow:hidden;padding:3px 12px;font-weight:600;background:#fff}.words i{position:absolute;inset:0 auto 0 0;background:#b9ccfb;border-radius:8px}.words span{position:relative}
+/* Lane 2: one bar per allergen; the dark line (b) is that allergen's cut-off */
 .eq{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.eq>div{display:grid;grid-template-rows:minmax(0,1fr) 24px;gap:8px;justify-items:center;color:#8b97bf}.eq .on{color:var(--blue)}
 .eq .t{position:relative;width:100%;max-width:28px;border-radius:7px;background:#fff;overflow:hidden}.eq i{position:absolute;inset:auto 0 0;background:#bac5e2}.eq .on i{background:var(--blue)}.eq b{position:absolute;left:0;right:0;height:3px;background:var(--ink);box-shadow:0 0 0 1px #fff}
 .words i,.eq i{animation:grow .7s backwards}@keyframes grow{from{clip-path:inset(100% 100% 0 0)}to{clip-path:inset(0)}}
+/* Lane 3: 100 nearest recipes as dots, with a picker for which allergen's votes to show */
 .vote{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:16px;align-items:center}
 .hundred{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:222px}.hundred i{aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #b9c7ea;transition:background .3s calc(var(--i)*4ms),border-color .3s calc(var(--i)*4ms)}.hundred i.on{background:var(--blue);border-color:var(--blue)}.hundred i:hover{outline:2px solid var(--red)}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.pick button{display:flex;align-items:center;gap:5px;min-height:38px;padding:3px 7px;border-radius:9px;background:#fff;font-size:14px;font-variant-numeric:tabular-nums}.pick .ic{width:18px;height:18px}.pick button[aria-pressed=true]{background:var(--blue);color:#fff}
+/* Comparison matrix: one row per version, one column per allergen; .bad = disagrees with the truth row */
 .mx>div{display:grid;grid-template-columns:minmax(0,210px) repeat(9,minmax(0,1fr)) 96px;gap:6px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.mx>div:first-child{border:0}
 .mx .l{font-weight:600;line-height:1.25}.mx .l small{display:block;font-weight:400;color:var(--mute)}
 .mx .c{display:grid;justify-items:center;gap:5px;font-size:13px;line-height:1.1;font-weight:600;min-height:64px;align-content:start;text-align:center}
@@ -81,6 +97,7 @@ canvas{display:block;width:100%;height:84px;border-radius:12px;image-rendering:p
 
 /* test results */
 #results{background:var(--night);color:#f3f6ff}#results .mute{color:var(--nmute)}
+/* Score bars for the three versions (dashed line = guessing) and the big headline numbers */
 .race{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
 .bars{display:grid;gap:10px}
 .bars button{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 62px;gap:14px;align-items:center;text-align:left;padding:10px 14px;border-radius:16px;min-height:62px;color:var(--nmute);transition:background .2s}
@@ -89,25 +106,30 @@ canvas{display:block;width:100%;height:84px;border-radius:12px;image-rendering:p
 .tr{position:relative;height:22px;border-radius:6px;background:#263363}.tr i{position:absolute;inset:0 auto 0 0;background:#5c72b8;border-radius:6px}[aria-pressed=true] .tr i{background:var(--sky)}.tr b{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #fff}
 .bars strong{font:800 22px Gabarito,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
 .big{display:grid;gap:14px}.big div{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:0 14px;align-items:baseline;font-size:17px}.big b{font:800 clamp(40px,4.6vw,56px)/1 Gabarito,sans-serif;color:var(--sky)}.big div{grid-template-columns:clamp(86px,9vw,112px) minmax(0,1fr)}.big .f b{color:var(--coral)}
+/* Dot grid: one dot per allergen per test photo, split into visible / hidden / false alarm columns */
 .dots{background:var(--panel);border-radius:24px;padding:clamp(16px,2vw,26px)}
 .dr+.dr{padding:15px 0}.dr{display:grid;grid-template-columns:104px minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,.62fr);gap:10px clamp(14px,2vw,30px);padding:11px 0;border-top:1px solid var(--nline);align-items:start}.dr.h{border:0;padding:0 0 18px;align-items:end;font-weight:600;line-height:1.25}.dr.h small{display:block;font-weight:400;color:var(--nmute)}
 .dr .a{display:flex;align-items:center;gap:8px;font-weight:600;margin:-7px 0}.dr .a .ic{width:20px;height:20px}
 .ds{display:grid;grid-template-columns:repeat(auto-fill,10px);gap:3px}.ds i{width:10px;height:10px;border-radius:50%;border:1.5px solid #7183c4;transition:background .25s calc(var(--i)*5ms),border-color .25s calc(var(--i)*5ms),transform .25s calc(var(--i)*5ms)}.ds i.on{background:var(--sky);border-color:var(--sky)}.ds.f i{background:var(--coral);border-color:var(--coral);transform:scale(0)}.ds.f i.on{background:var(--coral);border-color:var(--coral);transform:none}
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}.key span{display:flex;align-items:center;gap:8px}.key i{width:12px;height:12px;border-radius:50%;border:2px solid #7183c4}.key .on{background:var(--sky);border-color:var(--sky)}.key .x{background:var(--coral);border-color:var(--coral)}
 
+/* Responsive layouts: tablet stacks the lanes, 860px stacks the app, 700px is phone */
 @media(max-width:980px){.lanes{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:16px}.lane{grid-row:auto;grid-template-rows:auto 222px auto}.race{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(3,minmax(0,1fr))}.big div{grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;line-height:1.3}}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);gap:20px}.app>.g{display:contents}.o1{order:1}.plate{order:2}.card{order:3}.under{order:4}.o5{order:5}.numbers{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){nav{gap:18px;font-size:15px}.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 4px}.rows li{grid-template-columns:minmax(0,1fr)}.big div{font-size:15px}
 .mx>div{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px}.mx .l{grid-column:1/8}.mx>div:first-child .l{grid-column:1/-1}.mx .r{grid-column:8/10;grid-row:1}.mx .r small{display:none}.mx .r::after{content:"/9";font-size:17px}.mx .r:empty::after{content:none}.mx .none{grid-column:1/-1;justify-self:start;padding:3px 14px}.mx .c{font-size:10.5px;min-height:0}.mx .ic{width:18px;height:18px}
 .bars button{grid-template-columns:minmax(0,1fr) 62px}.bars .tr{grid-column:1/-1;grid-row:2}.dr{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.7fr)}.dr .a{grid-column:1/-1}.dr.h>:first-child{display:none}.ds{grid-template-columns:repeat(auto-fill,7px);gap:2px}.ds i{width:7px;height:7px}}
+/* Respect reduced-motion: no animations; the scan bar becomes a static overlay */
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.busy .shot::after{height:calc(100% - 18px)}}
 </style>
 </head>
 <body>
+<!-- Header: brand and links to the three sections -->
 <header class="top"><div><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#fff" stroke="#2146c7" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="#d4351c"/></svg>Allergen Spotter</span>
 <nav aria-label="Sections"><a href="#check">Check a meal</a><a href="#how">How it decides</a><a href="#results">Test results</a></nav></div></header>
 
 <main>
+<!-- Section 1: upload a photo, pick allergens to avoid, read the result -->
 <section id="check"><div class="in">
 <div class="g"><h1>What's in your meal?</h1><p class="mute">Add a photo of your plate and see which of nine common allergens to ask about.</p></div>
 <div class="app">
@@ -124,6 +146,7 @@ canvas{display:block;width:100%;height:84px;border-radius:12px;image-rendering:p
  </div>
 </div></div></section>
 
+<!-- Section 2: how each of the three model versions reached its answer (filled in by script) -->
 <section id="how"><div class="in" style="gap:clamp(26px,3vw,44px)">
 <div class="g"><h2 id="vh"></h2><p id="sum" class="mute"></p></div>
 <div class="numbers"><div class="g" style="gap:6px"><h3>First, the photo becomes 1,024 numbers</h3><p class="mute" id="nump"></p></div><canvas id="strip" width="128" height="8" role="img" aria-label="The 1,024 numbers of this photo as colored squares"></canvas></div>
@@ -131,6 +154,7 @@ canvas{display:block;width:100%;height:84px;border-radius:12px;image-rendering:p
 <div class="g" id="compare" hidden><h3>Three versions, nine answers each</h3><div class="mx" id="mx"></div></div>
 </div></section>
 
+<!-- Section 3: scores from the held-out test set (filled in by script) -->
 <section id="results"><div class="in" style="gap:clamp(26px,3vw,42px)">
 <div class="g"><h2>How good is it really?</h2><p class="mute" id="testp"></p></div>
 <div class="race"><div class="g"><div class="bars" id="bars"></div><small class="mute">Overall score (mAP). 1 is perfect, and the dashed line is what guessing gets.</small></div><div class="big" id="big" aria-live="polite"></div></div>
@@ -140,8 +164,11 @@ canvas{display:block;width:100%;height:84px;border-radius:12px;image-rendering:p
 </main>
 
 <script>{
+// Small helpers: $ = get element by id, esc = HTML-escape, sum = add up an array
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=a=>a.reduce((x,y)=>x+y,0);
+// Display names for each allergen key
 const N={milk:'milk',egg:'egg',fish:'fish',shellfish:'shellfish',tree_nut:'tree nuts',peanut:'peanuts',wheat:'wheat',soy:'soy',sesame:'sesame'};
+// SVG path data for each allergen icon (24x24 viewBox)
 const P={milk:'<path d="M9 2h6v4l2.5 4.5V21a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V10.500L9 6z"/>',
 egg:'<path d="M12 2c4 0 7.5 6.5 7.5 12a7.5 7.5 0 0 1-15 0C4.5 8.5 8 2 12 2z"/>',
 fish:'<path fill-rule="evenodd" d="M1.5 12C5 6 12 5 17 10l5.500-4.5v13L17 14C12 19 5 18 1.500 12zM7 9.500a1.3 1.3 0 1 0 0 2.600 1.3 1.3 0 0 0 0-2.600z"/>',
@@ -151,37 +178,53 @@ peanut:'<path d="M8.500 2c3.500-1.200 7 1.300 7 5 0 2-1 3 0 4.700 1 1.500 3 2.60
 wheat:'<path d="M11.200 23V9h1.600v14zM12 1c2 2 2 4.500 0 7-2-2.500-2-5 0-7zM11 13c-3.500 0-5.500-1.500-6-4.500 3.500 0 5.500 1.500 6 4.500zm2 0c3.500 0 5.500-1.500 6-4.500-3.500 0-5.500 1.500-6 4.500zm-2 5.500c-3.500 0-5.500-1.500-6-4.500 3.500 0 5.500 1.500 6 4.500zm2 0c3.500 0 5.500-1.500 6-4.500-3.500 0-5.500 1.500-6 4.500z"/>',
 soy:'<path fill-rule="evenodd" d="M22 2c0 11-7 20-15.500 20C3.500 22 2 20.500 2 17.500 2 9 11 2 22 2zM7.500 14a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zm5.500-5a2.300 2.300 0 1 0 0 4.600A2.300 2.300 0 0 0 13 9zm4.600-4a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z"/>',
 sesame:'<path d="M7 2c2.500 3 3.500 8 0 9-3.500-1-2.500-6 0-9zm10 1.500c2.500 3 3.500 8 0 9-3.500-1-2.500-6 0-9zM11.500 12.500c2.500 3 3.500 8.500 0 9.500-3.500-1-2.500-6.500 0-9.500z"/>'};
+// ic = icon only, tok = icon inside a round token
 const ic=a=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[a]}</svg>`,tok=a=>`<span class="tok">${ic(a)}</span>`;
+// cap = capitalize; list = join into readable English, e.g. "a, b and c"
 const cap=s=>s[0].toUpperCase()+s.slice(1),list=(a,w='and')=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+` ${w} `+a.at(-1);
+// The three model versions, in the order they were built
 const V=[{id:'clip',n:'CLIP alone',how:'Compares the photo with written food words. It learned nothing from our recipes.'},
 {id:'classifier',n:'CLIP + classifier',how:'Learned from 11,184 recipe photos which looks go with which allergens.'},
 {id:'final',n:'CLIP + classifier + dish names',how:'Also finds the 100 recipe names that fit the photo best, and lets them vote.'}];
+// Friendlier labels for the ingredient groups the server returns as likely sources
 const SRC={'soy sauce & soy-wheat sauces':'soy sauce','shrimp & prawns':'shrimp','crab & lobster':'crab or lobster','mollusks':'clams, squid or similar','sesame seeds & oil':'sesame seeds or oil','tahini & hummus':'tahini','fish sauce & seasonings':'fish sauce','breadcrumbs & croutons':'breadcrumbs','crackers, cookies & cake':'cake or cookies','pastry & dough':'pastry','soy foods':'tofu or miso','dairy (other)':'other dairy','other tree nuts':'other nuts','custard & curd':'custard','wheat grains & couscous':'couscous or bulgur','roe & caviar':'fish roe'};
+// State: F = facts from the server, A = allergen keys, R = result for the current photo, truth = what is really in it,
+// ex = example index (-1 for the user's own photo), seq = id of the latest request, avoid = allergens the user avoids,
+// voteOn = allergen shown in the vote lane, shown = version picked in test results
 let F,A,R=null,truth=null,ex=-1,ready=false,busy=false,seq=0,avoid=new Set,voteOn=null,shown='final';
+// Restore the user's avoid list from the last visit
 try{avoid=new Set(JSON.parse(localStorage.avoid||'[]'))}catch{}
+// True when there is a finished, successful result to show
 const ok=()=>R&&!R.error&&!busy;
 
 /* ---------- the app ---------- */
+// Draw the nine allergen toggles, marking those the final version flagged
 function board(){
  const f=ok()&&R.versions.final.flag;
  $('board').innerHTML=A.map((a,i)=>`<button type="button" data-a="${a}" aria-pressed="${avoid.has(a)}"${f&&f[i]?' class="hit"':''} style="--i:${i}">${tok(a)}<span>${cap(N[a])}${f&&f[i]?'<span class="sr">, spotted</span>':''}</span></button>`).join('');
 }
+// Fill the result card: loading, empty, error, or the answer for this photo
 function result(){
  const box=$('result');
  if(busy){box.innerHTML=`<h2>Looking at your meal</h2><p class="mute">${ready?'One moment.':'The model is still loading. Your photo is next.'}</p>`;return}
  if(!R){box.innerHTML=`<h2>Ready when you are</h2><p class="mute">Your answer appears here, and the circles above turn red for anything we spot.${ready?'':' The model is still loading, so the first photo can take a little longer.'}</p>`;return}
  if(R.error){box.innerHTML=`<h2>That didn't work</h2><p>${esc(R.error)}</p>`;return}
  const f=R.versions.final,hit=A.filter((a,i)=>f.flag[i]).sort((a,b)=>f.score[A.indexOf(b)]-f.score[A.indexOf(a)]),mine=A.filter(a=>avoid.has(a)),bad=hit.filter(a=>avoid.has(a)),quiet=mine.filter(a=>!bad.includes(a)),red=a=>list(a.map(x=>`<em>${N[x]}</em>`));
+ // Headline priority: avoided allergens spotted > avoided allergens not spotted > anything spotted > nothing
  const head=bad.length?`This may contain ${red(bad)}.`:mine.length?`We didn't spot ${list(mine.map(a=>N[a]),'or')}.`:hit.length?`This may contain ${red(hit)}.`:`We didn't spot any of the nine.`;
  const sub=bad.length||(!mine.length&&hit.length)?'Ask the kitchen before you eat.':'That doesn\'t mean it\'s safe. Ask the kitchen anyway.';
+ // One row per allergen: likely sources if flagged, otherwise how often we missed it in testing
  const row=a=>{const i=A.indexOf(a),s=(R.sources[a]||[]).map(g=>g==a?`the ${N[a]} itself`:SRC[g]||g),all=F.visible[i]+F.hidden[i],miss=all-F.record.final.visible[i]-F.record.final.hidden[i];
   return f.flag[i]?`<li class="hit"><strong>${cap(N[a])}</strong><span>${s.length?'Could be '+list(s.map(esc),'or'):'We can\'t tell which ingredient'}</span></li>`:`<li><strong>${cap(N[a])}</strong><span>Not spotted, but we missed it in ${miss} of ${all} test photos</span></li>`};
+ // Ask about the user's allergens if they picked any, else about what we spotted. Avoided ones come first
  const q=mine.length?mine:hit,rows=[...bad,...quiet,...hit.filter(a=>!bad.includes(a))];
  box.innerHTML=`${R.food?'':'<p class="warn">This doesn\'t look like a photo of food, so don\'t trust the answer below.</p>'}<div class="g" style="gap:8px"><h2>${head}</h2><p>${sub}</p></div>
  ${rows.length?`<ul class="rows">${rows.map(row).join('')}</ul>`:''}
  ${q.length?`<div class="say"><p id="say">"Does this dish contain any ${list(q.map(a=>N[a]),'or')}, also in the sauce, batter or cooking oil?"</p><button type="button" class="soft" id="copy">Copy</button></div>`:''}`;
+ // Copy the question without its surrounding quote marks
  if(q.length)$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('say').textContent.slice(1,-1));$('copy').textContent='Copied'}catch{$('copy').textContent='Copy didn\'t work'}};
 }
+// Show or hide the area under the photo with the closest recipe names
 function looks(){
  const full=$('plate').classList.contains('full');$('under').hidden=!full;
  $('looks').innerHTML=ok()?`<small class="mute">${R.food?'Looks most like':'Closest recipe, if this were food'}</small><h3>${esc(R.recipes[0].name)}</h3><small class="mute">Then ${R.recipes.slice(1,3).map(d=>esc(d.name)).join(', and ')}</small>`:'';
@@ -189,28 +232,35 @@ function looks(){
 }
 
 /* ---------- how it decided ---------- */
+// Paint the photo's 1,024 CLIP numbers as pixels: red above zero, blue below, pale when near zero
 function strip(){
  const c=$('strip').getContext('2d'),d=c.createImageData(128,8),x=ok()?R.numbers:null;
  for(let i=0;i<1024;i++){const v=x?Math.max(-1,Math.min(1,x[i]*18)):0,t=Math.abs(v),to=v<0?[33,70,199]:[212,53,28];[239,243,252].forEach((b,k)=>d.data[i*4+k]=b+(to[k]-b)*t);d.data[i*4+3]=255}
  c.putImageData(d,0,0);
  $('nump').textContent=x?'These are the real ones for this photo: red is above zero, blue is below. All three versions start from them.':'CLIP does this step. It is a ready-made model that learned from photos and captions on the web. All three versions start from the same numbers.';
 }
+// Caption for the vote lane, for the allergen currently picked
 const voteText=()=>`<b>${R.votes[voteOn]} of the 100</b> closest recipes contain ${N[A[voteOn]]}. Closer recipes count more.`;
+// Draw the three lanes (word fit, classifier scores, recipe votes) and their captions
 function lanes(){
  const o=ok(),cl=o&&R.versions.classifier;
+ // By default, show votes for the allergen with the most votes
  if(o&&voteOn===null)voteOn=R.votes.indexOf(Math.max(...R.votes));
  const words=`<div class="words">${Array.from({length:6},(_,i)=>o?`<div><i style="width:${Math.max(R.words[i].fit*100,3)}%"></i><span>${esc(R.words[i].word)}</span></div>`:'<div><span>&nbsp;</span></div>').join('')}</div>`;
  const eq=`<div class="eq">${A.map((a,i)=>`<div${o&&cl.flag[i]?' class="on"':''} title="${cap(N[a])}${o?`: score ${cl.score[i].toFixed(2)}, cut-off ${cl.cut[i].toFixed(2)}`:''}"><div class="t">${o?`<i style="height:${Math.max(cl.score[i]*100,1)}%"></i><b style="bottom:${cl.cut[i]*100}%"></b>`:''}</div>${ic(a)}</div>`).join('')}</div>`;
  const vote=`<div class="vote"><div class="hundred">${Array.from({length:100},(_,i)=>`<i style="--i:${i}"${o?` title="${esc(R.recipes[i].name)}"${R.recipes[i].has.includes(voteOn)?' class="on"':''}`:''}></i>`).join('')}</div><div class="pick" role="group" aria-label="Show votes for">${A.map((a,i)=>`<button type="button" data-v="${i}" aria-pressed="${!!o&&i==voteOn}" aria-label="${cap(N[a])}${o?', '+R.votes[i]+' votes':''}" title="${cap(N[a])}"${o?'':' disabled'}>${ic(a)}${o?R.votes[i]:''}</button>`).join('')}</div></div>`;
  let saw=['Add a photo to see which words fit.','Add a photo to see a score for each allergen.','Add a photo to see the votes.'];
+ // Captions: d = how far each score is above (or below) its cut-off
  if(o){const d=A.map((a,i)=>[cl.score[i]-cl.cut[i],a]),top=d.filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>N[x[1]]),c=d.toSorted((a,b)=>Math.abs(a[0])-Math.abs(b[0]))[0];
   saw=[`Best match: <b>${esc(R.words[0].word)}</b>. A longer bar means a better fit.`,`A bar above its line is flagged. ${top.length?`Surest about <b>${list(top)}</b>`:'Nothing is, here'}; closest call <b>${N[c[1]]}</b>.`,voteText()]}
  $('lanes').innerHTML=V.map((v,i)=>`<div class="lane"><div><h3><span class="num">${i+1}</span>${v.n}</h3><p class="how">${v.how}</p></div>${[words,eq,vote][i]}<p class="saw"${i==2?' id="votet"':''}>${saw[i]}</p></div>`).join('');
 }
+// Draw the comparison matrix and the summary of where the versions agree
 function matrix(){
  const o=ok();$('compare').hidden=!o;
  $('vh').textContent=o?'How our three versions decided':'How it decides';
  if(!o){$('sum').textContent='We built the model in three steps. Add a photo above, and this part shows what each version sees in it.';return}
+ // fl = flags per version; split = allergens where versions disagree; ch = changes made by dish names
  const fl=V.map(v=>R.versions[v.id].flag),split=A.filter((a,i)=>new Set(fl.map(f=>f[i])).size>1),ch=A.map((a,i)=>i).filter(i=>fl[1][i]!=fl[2][i]),e=F.examples[ex];
  $('sum').textContent=(split.length?`They agree on ${9-split.length} of the 9 allergens and split on ${list(split.map(a=>N[a]))}. `:'All three give the same nine answers. ')+(ch.length?'Dish names switched '+list(ch.map(i=>`${N[A[i]]} ${fl[2][i]?'on':'off'}`))+'.':'Dish names didn\'t change any answer this time.');
  $('mx').innerHTML=`<div><div class="l">What's really in it?<small>${e?`From ${esc(e.restaurant)}'s own chart`:'Tap what you know is in it, and we\'ll score the versions'}</small></div>${A.map((a,i)=>`<button type="button" class="c" data-t="${i}" aria-pressed="${!!(truth&&truth[i])}">${tok(a)}${cap(N[a])}</button>`).join('')}<button type="button" class="none" data-t="" aria-pressed="${!!truth&&!sum(truth)}">None of these</button></div>`
@@ -218,13 +268,16 @@ function matrix(){
 }
 
 /* ---------- test results ---------- */
+// Draw the test results section once, when the facts load
 function tests(){
  $('testp').textContent=`We tested all three versions once, on ${F.photos} restaurant photos they had never seen. Pick a version to see what it caught and what it missed.`;
  $('bars').innerHTML=V.map((v,i)=>{const m=F.record[v.id].mAP;return `<button type="button" data-v="${v.id}" aria-pressed="${v.id==shown}"><span class="n"><span class="num">${i+1}</span>${v.n}</span><span class="tr"><i style="width:${m*100}%"></i><b style="left:${F.guessing*100}%"></b></span><strong>${m.toFixed(3)}</strong></button>`}).join('');
+ // Size each false-alarm column for the worst version, so switching versions only lights dots on and off
  const fm=A.map((a,i)=>Math.max(...V.map(v=>F.record[v.id].false_alarms[i]))),many=n=>Array.from({length:n},(_,i)=>`<i style="--i:${i}"></i>`).join('');
  $('dots').innerHTML=`<div class="dr h"><span></span><span>You can see it<small id="hv"></small></span><span>Hidden in the dish<small id="hh"></small></span><span>Not in the dish<small id="hf"></small></span></div>`+A.map((a,i)=>`<div class="dr"><span class="a">${ic(a)}${cap(N[a])}</span><div class="ds" data-k="visible" data-i="${i}" role="img">${many(F.visible[i])}</div><div class="ds" data-k="hidden" data-i="${i}" role="img">${many(F.hidden[i])}</div><div class="ds f" data-k="false_alarms" data-i="${i}" role="img">${many(fm[i])}</div></div>`).join('');
  score();
 }
+// Update the numbers and dots for the version picked in test results
 function score(){
  const r=F.record[shown],found=sum(r.visible)+sum(r.hidden),all=sum(F.visible)+sum(F.hidden),fa=sum(r.false_alarms);
  $('bars').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==shown));
@@ -234,25 +287,38 @@ function score(){
 }
 
 /* ---------- wiring ---------- */
+// Redraw everything that depends on the current photo
 function draw(){board();result();looks();strip();lanes();matrix();$('tries').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==ex))}
+// Check a photo (a file, or example i). Shows it at once, then asks the server.
+// seq guards against stale answers: if a newer photo arrives first, the older reply is dropped
 async function check(blob,i=-1){
  const me=++seq;ex=i;truth=i<0?null:[...F.examples[i].truth];R=null;busy=true;voteOn=null;
  const d=$('plate'),old=$('shot').querySelector('img'),img=new Image;if(old){URL.revokeObjectURL(old.src);old.remove()}
  img.alt=i<0?'Your photo':F.examples[i].dish;img.onerror=()=>{img.remove();if(!$('shot').firstChild){d.classList.remove('full');looks()}};img.src=URL.createObjectURL(blob);$('shot').append(img);d.classList.add('full','busy');draw();
+ // Wait for the model to finish loading, then post the photo
  let out;try{while(!ready)await new Promise(r=>setTimeout(r,300));
   if(me!=seq)return;const r=await fetch('check',{method:'POST',body:blob});out=await r.json()}catch{out={error:'The app isn\'t answering. Is it still running in the other window?'}}
  if(me!=seq)return;R=out;busy=false;d.classList.remove('busy');draw();
 }
+// Poll the server until the model is ready (or failed to load)
 async function wait(){for(;;){try{const s=await(await fetch('status')).json();if(s.error){seq++;busy=false;R={error:'The model could not be loaded: '+s.error};$('plate').classList.remove('busy');draw();return}if(s.ready){ready=true;result();return}}catch{}await new Promise(r=>setTimeout(r,700))}}
+// Delegated click handler: calls f with the clicked, enabled button inside element id
 const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)f(b)});
 
+// Start-up: load the facts (allergens, test results, examples), then wire up events and draw
 fetch('facts').then(r=>r.json()).then(f=>{F=f;A=f.allergens;
+ // Toggle an allergen in the avoid list and remember it
  on('board',b=>{const a=b.dataset.a;avoid.has(a)?avoid.delete(a):avoid.add(a);try{localStorage.avoid=JSON.stringify([...avoid])}catch{}b.setAttribute('aria-pressed',avoid.has(a));result()});
+ // Pick which allergen's votes to show in lane 3
  on('lanes',b=>{voteOn=+b.dataset.v;$('lanes').querySelectorAll('.pick button').forEach((x,i)=>x.setAttribute('aria-pressed',i==voteOn));$('lanes').querySelectorAll('.hundred i').forEach((x,i)=>x.className=R.recipes[i].has.includes(voteOn)?'on':'');$('votet').innerHTML=voteText()});
+ // Edit the truth row ("None of these" clears it), then rescore the versions
  on('mx',b=>{const t=b.dataset.t;truth=t===''?A.map(()=>0):(truth||A.map(()=>0)).map((x,i)=>i==t?+!x:x);matrix();$('mx').querySelector(`[data-t="${t}"]`).focus({preventScroll:true})});
+ // Pick a version in test results
  on('bars',b=>{shown=b.dataset.v;score()});
+ // Example photos: fetch the image and check it like an upload
  $('tries').innerHTML=F.examples.map((e,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><img src="${e.src}" alt="">${esc(e.dish)}</button>`).join('');
  on('tries',async b=>check(await(await fetch(F.examples[b.dataset.i].src)).blob(),+b.dataset.i));
+ // Photos can come from the file pickers, drag and drop, or paste
  for(const id of ['file','file2'])$(id).onchange=e=>{const p=e.target.files[0];if(p)check(p);e.target.value=''};
  addEventListener('dragover',e=>{e.preventDefault();$('plate').classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('plate').classList.remove('over')});
  addEventListener('drop',e=>{e.preventDefault();$('plate').classList.remove('over');const p=e.dataTransfer.files[0];if(p)check(p)});
