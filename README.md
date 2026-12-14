@@ -104,7 +104,6 @@ Good to know:
 ## Repeat our experiments
 
 The app works without any of this. To repeat the training, you also need the recipe photos:
-
 1. Download the dataset from [Kaggle](https://www.kaggle.com/datasets/pes12017000148/food-ingredients-and-recipe-dataset-with-images), then unpack it and fetch TheMealDB:
 
    ```
