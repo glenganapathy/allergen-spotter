@@ -65,7 +65,6 @@ You need **Python 3.13**, about 6 GB of free disk space and 3 GB of free memory.
    ```
 
 The app opens in your browser at http://127.0.0.1:8441. The first start downloads the CLIP model (3.9 GB). After that it starts in seconds, and a photo takes one to three seconds on a laptop.
-
 Your photos stay on your computer and are not saved.
 
 ## What's in this repository
